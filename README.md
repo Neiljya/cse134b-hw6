@@ -1,3 +1,40 @@
+# CSE 134B Homework 6 · Neil Yang’s Portfolio
+
+[Live portfolio on Netlify](https://animated-salmiakki-e42383.netlify.app/)
+
+## Build instructions
+
+- Use **Node.js 22**
+- Install dependencies with `npm ci`, which uses the committed `package-lock.json`. `npm install` also installs the dependencies.
+- Run `npm run build` to generate the complete portfolio.
+- The generated output folder is **`_site/`**. Publish this folder when hosting the static build.
+
+Use these commands to clone, build, and preview the project.
+
+```sh
+git clone https://github.com/Neiljya/cse134b-hw6.git
+cd cse134b-hw6
+npm ci
+npm run build
+npm start
+```
+
+Open the [local preview](http://localhost:8080/). `npm start` serves the generated site and rebuilds as you edit.
+
+## Rebuild checks
+
+### Part 1 · Shared layout
+
+1. In the local checkout, temporarily change `Software engineering portfolio` in [`src/_includes/footer.njk`](src/_includes/footer.njk) to `Shared footer check`.
+2. Run `npm run build` and refresh the local Home, About, and Projects pages. The footer text should update on all three from that one edit. Restore the original text and rebuild.
+3. Compare the same pages on the deployed site. Each page keeps its own main content and uses the shared navigation and footer. [Deployed Home](https://animated-salmiakki-e42383.netlify.app/) · [Deployed About](https://animated-salmiakki-e42383.netlify.app/about/) · [Deployed Projects](https://animated-salmiakki-e42383.netlify.app/projects/)
+
+### Part 2 · Project collection
+
+1. Back up [`src/_data/projects.json`](src/_data/projects.json). Temporarily remove the VisualLink entry, leaving RateMyDiningHall and MiniAWS. Build to a fresh folder with `npm run build -- --output=_site/rebuild-before`. Its `projects/index.html` should list two projects and `projects/visuallink/index.html` should be absent.
+2. Restore the VisualLink entry and run `npm run build -- --output=_site/rebuild-after`. Its `projects/index.html` should now contain the VisualLink link, and `projects/visuallink/index.html` should exist. The data file is the only source change needed for both outputs.
+3. On the deployed site, open Projects, follow the VisualLink link, and open the detail URL directly in a new tab. Disable JavaScript, reload, and use **Back to projects** to confirm that the index and links still work. [Deployed Projects index](https://animated-salmiakki-e42383.netlify.app/projects/) · [Deployed VisualLink detail](https://animated-salmiakki-e42383.netlify.app/projects/visuallink/)
+
 ## 1. Visitor Task and Design Decisions
 
 My portfolio is for recruiters/engineers within the tech industry who want to see
@@ -9,7 +46,7 @@ From the homepage, the reviewer selects Projects -> MiniAWS, reads the implement
 and then clicks `Check latest commit`. The panel shows the commit title and the links
 to the exact change on GitHub. The `Show commit details` checkbox controls whether thed ate,
 commit hash, or any other notes are visible. 
-[Home](http://localhost:8080/) [MiniAWS](http://localhost:8080/projects/miniaws/)
+[Home](https://animated-salmiakki-e42383.netlify.app/) [MiniAWS](https://animated-salmiakki-e42383.netlify.app/projects/miniaws/)
 
 The panel is placed next to the technical explanation on every project page as visitors 
 reading the technical details are more likely into the technical aspects of the project
@@ -39,7 +76,7 @@ When I tried a blocked request, like trying to fetch to a private repo or one th
 hid the previous result and the result displayed **Couldn't load the latest commit. Try again or open the GitHub
 repository above** and offered a **Retry GitHub request** button.
 
-[MiniAWS](http://localhost:8080/projects/miniaws/)
+[MiniAWS](https://animated-salmiakki-e42383.netlify.app/projects/miniaws/)
 
 I also tried disabling JavaScript and visitors could still read the project overview, implementation, and
 other details. They could still use the navigation bar and return to the Projects page as well as open
@@ -86,7 +123,7 @@ use that to find existing entries so changing those would likely break the cards
 To test, I would screenshot the labels and order and after rebuilding I would make sure that the ordering is the same.
 Then I would click **Distributed systems** and confirm that it shows the same MiniAWS card as opening 
 `?topic=distributed-systems` directly
-[Project Explorer](http://localhost:8080/projects/explore/)
+[Project Explorer](https://animated-salmiakki-e42383.netlify.app/projects/explore/)
 
 ## Extra credit - Project explorer
 [`project-explorer.js`](src/assets/project-explorer.js)

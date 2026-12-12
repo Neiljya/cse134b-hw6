@@ -1,0 +1,22 @@
+<section class="repository-panel" aria-labelledby="repository-title">
+    <h2 id="repository-title">Latest GitHub commit</h2>
+    <p>Check what changed most recently on the project’s default branch.</p>
+    <p><a href="https://github.com/{{ project.githubRepository | escape }}">Browse the {{ project.title | escape }} source on GitHub</a></p>
+    <p data-update-fallback>Open the GitHub repository above to find the latest commit.</p>
+
+    <label data-update-preference hidden>
+        <input type="checkbox" aria-controls="repository-update" checked>
+        Show commit details
+    </label>
+    <repository-update id="repository-update" repository="{{ project.githubRepository | escape }}" hidden>
+        <button type="button" data-load-update>Check latest commit</button>
+        <p data-update-status role="status"></p>
+        <div data-update-result hidden>
+            <p><a data-update-link></a></p>
+            <div data-update-details>
+                <p><time data-update-date></time> &middot; <code data-update-sha></code></p>
+                <p class="commit-notes" data-update-notes></p>
+            </div>
+        </div>
+    </repository-update>
+</section>

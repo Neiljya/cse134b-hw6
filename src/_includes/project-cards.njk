@@ -1,0 +1,9 @@
+<div class="project-grid">
+    {% for entry in projects %}
+    <article class="project-card" data-project-topics="{{ entry.topics | join(' ') | escape }}">
+        <h2><a href="{{ ('/projects/' + entry.slug + '/') | url }}">{{ entry.title | escape }}</a></h2>
+        <p>{{ entry.summary | escape }}</p>
+        <p class="project-tools">{{ entry.tools | join(' · ') | escape }}</p>
+    </article>
+    {% endfor %}
+</div>

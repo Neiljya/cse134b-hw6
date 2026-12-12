@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "ratemydininghall",
+    "title": "RateMyDiningHall",
+    "summary": "A web app for UC San Diego students to review and compare campus dining options.",
+    "overview": "RateMyDiningHall brings dining hall information and student reviews together so students can decide where to eat.",
+    "implementation": "The app uses React and TypeScript for the interface, GraphQL for queries, and MongoDB to store dining hall information and reviews.",
+    "impact": "Students can compare dining halls, read other students’ experiences, and look for options that fit their dietary needs.",
+    "tools": ["React", "TypeScript", "GraphQL", "MongoDB"],
+    "topics": ["web-development"],
+    "workflow": ["Browse dining halls", "Read or write a review", "Compare dining options"]
+  },
+  {
+    "slug": "miniaws",
+    "title": "MiniAWS",
+    "summary": "An S3-inspired C++ project for exploring distributed file storage.",
+    "overview": "MiniAWS is a small-scale version of S3 that explores how a storage system can distribute files across multiple devices.",
+    "implementation": "The C++ implementation uses RAID 0 striping to split files into chunks. The metadata store records how those chunks are arranged so they can be reassembled when the file is read.",
+    "impact": "The project provides a hands-on way to study storage layout and performance. RAID 0 distributes I/O across devices, and a failed device can make the striped file unavailable.",
+    "tools": ["C++", "RAID 0", "Distributed storage"],
+    "topics": ["distributed-systems"],
+    "workflow": ["Split a file into chunks", "Stripe chunks across storage devices", "Read metadata and reassemble"],
+    "githubRepository": "Neiljya/MiniAWS-S3",
+    "showCommitWidget": true
+  },
+  {
+    "slug": "visuallink",
+    "title": "VisualLink",
+    "summary": "A hands-free computer control tool that uses a webcam to track head movement.",
+    "overview": "VisualLink uses webcam input to let people control their computers through head movements. It won Best Technical Implementation and Best Overall Hack at SacHacks VI.",
+    "implementation": "The project uses Python, OpenCV, and Google MediaPipe to read webcam frames and detect movement. It supports hands-free pointer movement and voice-to-text typing.",
+    "impact": "VisualLink explores an alternative input method for people with mobility impairments who find a mouse and keyboard difficult to use.",
+    "tools": ["Python", "OpenCV", "MediaPipe"],
+    "topics": ["accessibility"],
+    "workflow": ["Capture webcam input", "Detect head movement", "Move the pointer"],
+    "githubRepository": "Neiljya/vislink"
+  }
+]

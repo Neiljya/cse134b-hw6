@@ -1,0 +1,49 @@
+---
+layout: base.njk
+navSection: projects
+pagination:
+  data: projects
+  size: 1
+  alias: project
+permalink: "/projects/{{ project.slug }}/index.html"
+eleventyComputed:
+  title: "{{ project.title }}"
+  description: "{{ project.summary }}"
+  pageScript: "{% if project.showCommitWidget %}/assets/repository-update.js{% endif %}"
+---
+<p><a href="{{ '/projects/' | url }}">&larr; Back to projects</a></p>
+<h1>{{ project.title | escape }}</h1>
+<p class="lede">{{ project.summary | escape }}</p>
+
+<div class="detail-grid">
+    <div class="reading-width">
+        <section aria-labelledby="overview-title">
+            <h2 id="overview-title">Overview</h2>
+            <p>{{ project.overview | escape }}</p>
+        </section>
+        <section aria-labelledby="implementation-title">
+            <h2 id="implementation-title">Implementation</h2>
+            <p>{{ project.implementation | escape }}</p>
+            <ul class="tag-list">
+                {% for tool in project.tools %}<li>{{ tool | escape }}</li>{% endfor %}
+            </ul>
+        </section>
+        <section aria-labelledby="impact-title">
+            <h2 id="impact-title">Impact</h2>
+            <p>{{ project.impact | escape }}</p>
+        </section>
+    </div>
+    <div>
+        <section class="panel" aria-labelledby="workflow-title">
+            <h2 id="workflow-title">How it works</h2>
+            <ol class="workflow">
+                {% for step in project.workflow %}<li>{{ step | escape }}</li>{% endfor %}
+            </ol>
+        </section>
+        {% if project.showCommitWidget %}
+            {% include "repository-update.njk" %}
+        {% elif project.githubRepository %}
+            <p><a href="https://github.com/{{ project.githubRepository | escape }}">Browse the {{ project.title | escape }} source on GitHub</a></p>
+        {% endif %}
+    </div>
+</div>

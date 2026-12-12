@@ -1,0 +1,35 @@
+---
+layout: base.njk
+title: Project explorer
+description: Find portfolio projects by topic.
+navSection: projects
+permalink: /projects/explore/index.html
+pageScript: /assets/project-explorer.js
+---
+<p><a href="{{ '/projects/' | url }}">&larr; Back to all projects</a></p>
+<h1>Project explorer</h1>
+<p data-explorer-fallback>Enable JavaScript to filter by topic, or follow the link above to browse every project.</p>
+
+<div id="project-explorer" hidden>
+    <section data-search-view aria-labelledby="search-heading">
+        <h2 id="search-heading" tabindex="-1">Find projects by topic</h2>
+        <form>
+            <label for="topic">Topic</label>
+            <select id="topic" name="topic" required>
+                <option value="">Choose a topic</option>
+                <option value="accessibility">Accessibility</option>
+                <option value="distributed-systems">Distributed systems</option>
+                <option value="game-development">Game development</option>
+                <option value="web-development">Web development</option>
+            </select>
+            <button type="submit">Show matching projects</button>
+        </form>
+        <p data-explorer-status role="status"></p>
+    </section>
+    <section data-result-view aria-labelledby="result-heading" hidden>
+        <h2 id="result-heading" tabindex="-1"></h2>
+        <p data-no-matches hidden>No projects match this topic.</p>
+        <p><button class="secondary-button" type="button" data-change-topic>Change topic</button></p>
+        {% include "project-cards.njk" %}
+    </section>
+</div>

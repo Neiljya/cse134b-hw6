@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ (description or 'Neil Yang’s software engineering portfolio.') | escape }}">
+    <title>{{ title | escape }} | Neil Yang</title>
+    <link rel="icon" href="{{ '/assets/favicon.svg' | url }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ '/assets/site.css' | url }}">
+    <script src="{{ '/assets/theme.js' | url }}" defer></script>
+    {% if pageScript %}<script src="{{ pageScript | url }}" type="module"></script>{% endif %}
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+        <div class="site-bar">
+            <a class="site-name" href="{{ '/' | url }}">Neil Yang</a>
+            <nav aria-label="Main navigation">
+                {% for item in navigation %}
+                <a href="{{ item.url | url }}"{% if page.url == item.url %} aria-current="page"{% elif item.key == navSection %} aria-current="location"{% endif %}>{{ item.label }}</a>
+                {% endfor %}
+            </nav>
+            <button id="theme-toggle" class="secondary-button" type="button" hidden>Switch theme</button>
+        </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        {{ content | safe }}
+    </main>
+
+    {% include "footer.njk" %}
+</body>
+</html>

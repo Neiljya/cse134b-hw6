@@ -1,0 +1,34 @@
+---
+layout: base.njk
+title: Home
+description: Neil Yang’s software engineering portfolio, featuring backend and distributed systems projects.
+permalink: /index.html
+---
+<section class="intro" aria-labelledby="intro-title">
+    <p class="intro-label">Computer Science at UC San Diego</p>
+    <h1 id="intro-title">Neil Yang</h1>
+    <p class="lede">I’m a computer science student interested in backend engineering, distributed systems, and working with large datasets.</p>
+    <p class="action-row">
+        <a class="button-link" href="{{ '/projects/' | url }}">View projects</a>
+        <a href="{{ '/experience/' | url }}">See my experience</a>
+    </p>
+</section>
+
+<section aria-labelledby="projects-title">
+    <h2 id="projects-title">Featured projects</h2>
+    <ul class="featured-projects">
+        {% for entry in projects %}
+        <li>
+            <h3><a href="{{ ('/projects/' + entry.slug + '/') | url }}">{{ entry.title | escape }}</a></h3>
+            <p>{{ entry.summary | escape }}</p>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+
+<section aria-labelledby="skills-title">
+    <h2 id="skills-title">Key skills</h2>
+    <ul class="tag-list">
+        <li>Python</li><li>C++</li><li>Java</li><li>React</li><li>TypeScript</li>
+    </ul>
+</section>

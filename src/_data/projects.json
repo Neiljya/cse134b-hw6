@@ -8,7 +8,9 @@
     "impact": "Students can compare dining halls, read other students’ experiences, and look for options that fit their dietary needs.",
     "tools": ["React", "TypeScript", "GraphQL", "MongoDB"],
     "topics": ["web-development"],
-    "workflow": ["Browse dining halls", "Read or write a review", "Compare dining options"]
+    "workflow": ["Browse dining halls", "Read or write a review", "Compare dining options"],
+    "githubRepository": "siddharthsiva/ratemydininghall",
+    "githubSnapshot": true
   },
   {
     "slug": "miniaws",
@@ -20,8 +22,7 @@
     "tools": ["C++", "RAID 0", "Distributed storage"],
     "topics": ["distributed-systems"],
     "workflow": ["Split a file into chunks", "Stripe chunks across storage devices", "Read metadata and reassemble"],
-    "githubRepository": "Neiljya/MiniAWS-S3",
-    "showCommitWidget": true
+    "githubRepository": "Neiljya/MiniAWS-S3"
   },
   {
     "slug": "visuallink",

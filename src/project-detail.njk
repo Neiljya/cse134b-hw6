@@ -9,7 +9,7 @@ permalink: "/projects/{{ project.slug }}/index.html"
 eleventyComputed:
   title: "{{ project.title }}"
   description: "{{ project.summary }}"
-  pageScript: "{% if project.showCommitWidget %}/assets/repository-update.js{% endif %}"
+  pageScript: "{% if project.githubRepository %}/assets/repository-update.js{% endif %}"
 ---
 <p><a href="{{ '/projects/' | url }}">&larr; Back to projects</a></p>
 <h1>{{ project.title | escape }}</h1>
@@ -40,10 +40,8 @@ eleventyComputed:
                 {% for step in project.workflow %}<li>{{ step | escape }}</li>{% endfor %}
             </ol>
         </section>
-        {% if project.showCommitWidget %}
+        {% if project.githubRepository %}
             {% include "repository-update.njk" %}
-        {% elif project.githubRepository %}
-            <p><a href="https://github.com/{{ project.githubRepository | escape }}">Browse the {{ project.title | escape }} source on GitHub</a></p>
         {% endif %}
     </div>
 </div>

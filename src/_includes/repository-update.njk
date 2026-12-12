@@ -1,7 +1,12 @@
 <section class="repository-panel" aria-labelledby="repository-title">
     <h2 id="repository-title">Latest GitHub commit</h2>
-    <p>Check what changed most recently on the project’s default branch.</p>
-    <p><a href="https://github.com/{{ project.githubRepository | escape }}">Browse the {{ project.title | escape }} source on GitHub</a></p>
+    {% if project.githubSnapshot %}
+        <p>Check the most recent commit in the project’s public source snapshot.</p>
+        <p><a href="https://github.com/{{ project.githubRepository | escape }}">Browse the public {{ project.title | escape }} snapshot on GitHub</a></p>
+    {% else %}
+        <p>Check what changed most recently on the project’s default branch.</p>
+        <p><a href="https://github.com/{{ project.githubRepository | escape }}">Browse the {{ project.title | escape }} source on GitHub</a></p>
+    {% endif %}
     <p data-update-fallback>Open the GitHub repository above to find the latest commit.</p>
 
     <label data-update-preference hidden>

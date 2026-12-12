@@ -20,6 +20,8 @@ npm start
 
 Open [the local preview](http://localhost:8080/). `npm run build` writes the complete static site to `_site/`. `npm start` serves that output and rebuilds when source files change. To serve only an existing build, run `python -m http.server 8080 --directory _site` after stopping `npm start`.
 
+I verified the install, build, and preview from a fresh clone. I also checked all nine routes and their shared assets on the public deployment in a browser without a GitHub sign-in. The site screenshots below are from that deployment.
+
 [GitHub Pages](.github/workflows/pages.yml) installs from the lockfile, builds with the deployment path supplied by GitHub, and publishes `_site/`. To move the site to a host that serves it at `/`, run `npm run build` and upload the contents of `_site/`. For a host that serves it under `/portfolio/`, run `npm run build -- --pathprefix=/portfolio/` and upload the same output directory there. Source templates use Eleventy’s `url` filter for navigation and assets. [Eleventy URL filter documentation](https://www.11ty.dev/docs/filters/url/)
 
 ## Part 1 · Migrate the portfolio to Eleventy
@@ -36,7 +38,7 @@ I moved the Home, About, Experience, Projects, and Contact pages to [Eleventy te
 
 1. Open Projects and follow the three project titles. Confirm that each detail has the matching heading, a description, and a return link. [RateMyDiningHall](https://neiljya.github.io/cse134b-hw6/projects/ratemydininghall/) · [MiniAWS](https://neiljya.github.io/cse134b-hw6/projects/miniaws/) · [VisualLink](https://neiljya.github.io/cse134b-hw6/projects/visuallink/)
 2. For the rebuild check, I built with only RateMyDiningHall and MiniAWS and followed both links in the preview. I added VisualLink to `projects.json` and rebuilt with the same templates. Its card and `/projects/visuallink/` detail page appeared. To reproduce, back up `projects.json`, temporarily remove the VisualLink object, and build to a fresh folder with `npm run build -- --output=_site/before`. Restore the JSON and build with `npm run build -- --output=_site/after`. Compare the two `projects/index.html` files and look for `projects/visuallink/index.html` in the second output. Using fresh folders keeps files from a previous build out of the comparison.
-3. Disable JavaScript in the browser, reload Projects, and open VisualLink by clicking its title and by pasting its URL into a fresh tab. Its implementation, impact, project flow, and **Back to projects** link should still work.
+3. Disable JavaScript in the browser, reload Projects, and open VisualLink by clicking its title and by pasting its URL into a fresh tab. Its implementation, impact, project flow, and **Back to projects** link should still work. [VisualLink with JavaScript disabled](evidence/visuallink-static.png)
 
 ## Part 3 · Check the latest MiniAWS commit
 
@@ -57,7 +59,7 @@ Eleventy combines [`base.njk`](src/_includes/base.njk), [`projects.json`](src/_d
 
 ### 2. Testing and failure recovery
 
-In Edge, a successful request displayed **Latest commit loaded** and linked to **Clarify storage node description in README**. With the GitHub request blocked, the old result was hidden and the panel displayed **Couldn’t load the latest commit. Try again or open the GitHub repository above.** After unblocking, **Retry GitHub request** restored the commit title on the same page. With scripting disabled, I could still read the overview, implementation, and impact, return to the Projects index, and follow the repository link. [Success](evidence/commit-loaded.png) · [Blocked](evidence/commit-blocked.png) · [Retried](evidence/commit-retried.png) · [JavaScript disabled](evidence/commit-no-javascript.png)
+On the deployed MiniAWS page in Edge, a successful request displayed **Latest commit loaded** and linked to **Clarify storage node description in README**. With the GitHub request blocked, the old result was hidden and the panel displayed **Couldn’t load the latest commit. Try again or open the GitHub repository above.** After unblocking, **Retry GitHub request** restored the commit title on the same page. With scripting disabled, I could still read the overview, implementation, and impact, return to the Projects index, and follow the repository link. [Success](evidence/commit-loaded.png) · [Blocked](evidence/commit-blocked.png) · [Retried](evidence/commit-retried.png) · [JavaScript disabled](evidence/commit-no-javascript.png)
 
 `loadCommit()` checks the HTTP status and the shape of the newest commit before displaying it. It uses `textContent` for the text and constructs the link from the repository in the page and the validated SHA. The `catch` branch supplies the retry button text and status message. The fallback and GitHub link are ordinary HTML in the include. [Script](src/assets/repository-update.js) · [Fallback markup](src/_includes/repository-update.njk)
 
